@@ -1,0 +1,17 @@
+{
+  "name": "wlan-timer-app",
+  "version": "1.0.0",
+  "description": "Cross-platform WLAN-accessible timer app for study/activities",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
