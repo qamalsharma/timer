@@ -1,0 +1,727 @@
+/* ==========================================
+   Timer App - Professional Design System
+   Based on validated CVD-safe palette from dataviz skill
+   ========================================== */
+
+/* Root Variables - Light Theme (default) */
+:root {
+  /* Surfaces */
+  --surface-page: #f9f9f9;
+  --surface-chart: #ffffff;
+  --surface-card: #ffffff;
+  --surface-hover: #f0f0f5;
+
+  /* Inks */
+  --ink-primary: #191919;
+  --ink-secondary: #666666;
+  --ink-muted: #999999;
+  --ink-on-fill: #ffffff;
+  --ink-on-yellow: #0b0b0b;
+
+  /* Categorical Palette (CVD-safe order, fixed) */
+  --series-1: #257de0;  /* Blue */
+  --series-2: #f47230;  /* Orange */
+  --series-3: #00b894;  /* Aqua */
+  --series-4: #f2a600;  /* Yellow */
+  --series-5: #ee7fac;  /* Magenta */
+  --series-6: #008a17;  /* Green */
+  --series-7: #6a4ce2;  /* Violet */
+  --series-8: #ec4647;  /* Red */
+
+  /* Status Palette (fixed - never themed) */
+  --status-good: #0aac23;
+  --status-warning: #fbb315;
+  --status-serious: #f18a59;
+  --status-critical: #dc3c3d;
+
+  /* Chrome */
+  --border-hairline: rgba(11, 11, 11, 0.10);
+  --border-axis: #c2c2c2;
+  --gridline: #e7e7e7;
+  --baseline: #c2c2c2;
+  --ring: rgba(11, 11, 11, 0.10);
+
+  /* Progress colors using sequential blue */
+  --progress-start: #257de0;
+  --progress-mid: #f47230;
+  --progress-end: #ec4647;
+
+  /* Focus */
+  --focus-ring: #257de0;
+
+  /* App accent */
+  --accent-primary: var(--series-3); /* Aqua as primary accent */
+  --accent-warning: var(--series-2); /* Orange for warnings */
+  --accent-critical: var(--series-8); /* Red for critical */
+}
+
+/* Dark Theme */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    /* Surfaces */
+    --surface-page: #0b0b0b;
+    --surface-chart: #191919;
+    --surface-card: #1e1e26;
+    --surface-hover: #2a2a36;
+
+    /* Inks */
+    --ink-primary: #efefef;
+    --ink-secondary: #9c9c9c;
+    --ink-muted: #6b6b6b;
+    --ink-on-fill: #ffffff;
+    --ink-on-yellow: #0b0b0b;
+
+    /* Categorical Palette (dark steps) */
+    --series-1: #338ced;  /* Blue */
+    --series-2: #e76624;  /* Orange */
+    --series-3: #00a888;  /* Aqua */
+    --series-4: #d28e05;  /* Yellow */
+    --series-5: #e24d8b;  /* Magenta */
+    --series-6: #0aac23;  /* Green */
+    --series-7: #9887ef;  /* Violet */
+    --series-8: #eb6263;  /* Red */
+
+    /* Status Palette (same hex values) */
+    --status-good: #0aac23;
+    --status-warning: #fbb315;
+    --status-serious: #f18a59;
+    --status-critical: #dc3c3d;
+
+    /* Chrome */
+    --border-hairline: rgba(255, 255, 255, 0.10);
+    --border-axis: #474747;
+    --gridline: #303030;
+    --baseline: #474747;
+    --ring: rgba(255, 255, 255, 0.10);
+
+    /* Progress colors */
+    --progress-start: #338ced;
+    --progress-mid: #e76624;
+    --progress-end: #eb6263;
+
+    /* Focus */
+    --focus-ring: #338ced;
+
+    /* App accent */
+    --accent-primary: var(--series-3);
+    --accent-warning: var(--series-2);
+    --accent-critical: var(--series-8);
+  }
+}
+
+/* Light theme override via data-theme */
+:root[data-theme="light"] {
+  --surface-page: #f9f9f9;
+  --surface-chart: #ffffff;
+  --surface-card: #ffffff;
+  --surface-hover: #f0f0f5;
+  --ink-primary: #191919;
+  --ink-secondary: #666666;
+  --ink-muted: #999999;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --border-hairline: rgba(11, 11, 11, 0.10);
+  --border-axis: #c2c2c2;
+  --gridline: #e7e7e7;
+  --baseline: #c2c2c2;
+  --ring: rgba(11, 11, 11, 0.10);
+  --progress-start: #257de0;
+  --progress-mid: #f47230;
+  --progress-end: #ec4647;
+  --focus-ring: #257de0;
+}
+
+:root[data-theme="dark"] {
+  --surface-page: #0b0b0b;
+  --surface-chart: #191919;
+  --surface-card: #1e1e26;
+  --surface-hover: #2a2a36;
+  --ink-primary: #efefef;
+  --ink-secondary: #9c9c9c;
+  --ink-muted: #6b6b6b;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --border-hairline: rgba(255, 255, 255, 0.10);
+  --border-axis: #474747;
+  --gridline: #303030;
+  --baseline: #474747;
+  --ring: rgba(255, 255, 255, 0.10);
+  --progress-start: #338ced;
+  --progress-mid: #e76624;
+  --progress-end: #eb6263;
+  --focus-ring: #338ced;
+}
+
+/* ==========================================
+   Base Styles
+   ========================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--surface-page);
+  color: var(--ink-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================
+   Container
+   ========================================== */
+
+.app-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 32px);
+}
+
+/* ==========================================
+   Header
+   ========================================== */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(12px, 2vw, 20px) 0;
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo svg {
+  width: 44px;
+  height: 44px;
+  color: var(--accent-primary);
+}
+
+.logo span {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+#server-status {
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+  background: var(--surface-card);
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+#server-status.connected {
+  background: color-mix(in srgb, var(--status-good) 12%, var(--surface-card));
+  border-color: var(--status-good);
+  color: var(--status-good);
+}
+
+/* ==========================================
+   Section Header
+   ========================================== */
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(16px, 2.5vw, 24px);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.section-header h2 {
+  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+/* ==========================================
+   Buttons
+   ========================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Primary button */
+.btn-primary {
+  background: var(--accent-primary);
+  color: var(--ink-on-fill);
+  padding: 12px 24px;
+  min-width: 120px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent-primary) 35%, transparent);
+}
+
+/* Secondary button */
+.btn-secondary {
+  background: var(--surface-hover);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-hairline);
+  padding: 12px 24px;
+  min-width: 120px;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink-primary) 6%, var(--surface-hover));
+  border-color: var(--border-axis);
+}
+
+/* Ghost button */
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-secondary);
+  border: 1px solid transparent;
+  padding: 10px 18px;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--accent-primary);
+  background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+}
+
+/* Danger button */
+.btn-danger {
+  background: var(--surface-hover);
+  color: var(--status-critical);
+  border: 1px solid var(--border-hairline);
+  padding: 12px 24px;
+  min-width: 120px;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--status-critical) 12%, var(--surface-hover));
+  border-color: var(--status-critical);
+}
+
+/* Icon button */
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+}
+
+.btn-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ==========================================
+   Activity Cards
+   ========================================== */
+
+.activities-list {
+  display: grid;
+  gap: 12px;
+}
+
+.activity-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  padding: clamp(14px, 2vw, 18px);
+  transition: all 0.2s ease;
+  cursor: grab;
+  user-select: none;
+  position: relative;
+}
+
+.activity-card:active {
+  cursor: grabbing;
+}
+
+.activity-card.dragging {
+  opacity: 0.4;
+  transform: translateY(4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.activity-card:hover {
+  border-color: var(--border-axis);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.activity-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 14px 0 0 14px;
+  background: var(--card-color, var(--accent-primary));
+  opacity: 0.8;
+}
+
+.activity-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+
+.activity-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-name svg {
+  width: 20px;
+  height: 20px;
+  color: var(--card-color, var(--accent-primary));
+  flex-shrink: 0;
+}
+
+.activity-name .drag-handle {
+  color: var(--ink-muted);
+  cursor: grab;
+}
+
+.activity-card:active .activity-name .drag-handle {
+  cursor: grabbing;
+}
+
+.activity-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.activity-duration {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: var(--surface-hover);
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.btn-icon-edit,
+.btn-icon-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  opacity: 0;
+}
+
+.activity-card:hover .btn-icon-edit,
+.activity-card:hover .btn-icon-delete,
+.activity-card:focus-within .btn-icon-edit,
+.activity-card:focus-within .btn-icon-delete {
+  opacity: 1;
+}
+
+.btn-icon-edit:hover {
+  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+  color: var(--accent-primary);
+}
+
+.btn-icon-delete:hover {
+  background: color-mix(in srgb, var(--status-critical) 12%, transparent);
+  color: var(--status-critical);
+}
+
+.btn-icon-edit:focus-visible,
+.btn-icon-delete:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+/* Touch devices: always show action buttons */
+@media (hover: none) {
+  .btn-icon-edit,
+  .btn-icon-delete {
+    opacity: 1;
+  }
+}
+
+.activity-progress {
+  height: 5px;
+  background: var(--surface-hover);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.activity-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--card-color, var(--accent-primary));
+  transition: width 0.2s ease;
+}
+
+/* ==========================================
+   Timer Section
+   ========================================== */
+
+.timer-section {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 20px;
+  padding: clamp(24px, 4vw, 40px) clamp(20px, 3vw, 30px);
+  margin-top: clamp(24px, 3vw, 32px);
+  position: relative;
+  overflow: hidden;
+}
+
+.timer-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--progress-start), var(--progress-mid), var(--progress-end));
+  opacity: 0.6;
+}
+
+.timer-display {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 700;
+  text-align: center;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(16px, 3vw, 24px);
+  line-height: 1.1;
+}
+
+.timer-display .separator {
+  opacity: 0.35;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+
+.timer-controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: clamp(16px, 3vw, 24px);
+}
+
+.timer-controls .btn {
+  min-width: 130px;
+  padding: 14px 28px;
+  font-size: 0.9375rem;
+}
+
+/* Timer Info / Progress */
+.timer-info {
+  display: none;
+  padding-top: clamp(16px, 2.5vw, 24px);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.timer-info.visible {
+  display: block;
+}
+
+.timer-info-label {
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-hover);
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--progress-start), var(--progress-mid), var(--progress-end));
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+/* ==========================================
+   Responsive
+   ========================================== */
+
+@media (max-width: 640px) {
+  .app-container {
+    padding: 16px;
+  }
+
+  .app-header {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .timer-controls {
+    flex-direction: column;
+  }
+
+  .timer-controls .btn {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .add-activity-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================
+   Reduced Motion
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-display .separator {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .activity-progress-fill,
+  .progress-fill {
+    transition: width 0s linear;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================
+   High Contrast Mode
+   ========================================== */
+
+@media (forced-colors: active) {
+  :root {
+    --surface-page: Canvas;
+    --surface-card: Canvas;
+    --surface-hover: Highlight;
+    --ink-primary: CanvasText;
+    --ink-secondary: GrayText;
+    --border-hairline: ButtonBorder;
+    --accent-primary: Highlight;
+    --status-good: #0aac23;
+    --status-warning: #fbb315;
+    --status-critical: #dc3c3d;
+  }
+
+  .activity-card {
+    forced-color-adjust: none;
+    border: 1px solid ButtonBorder;
+  }
+
+  .btn-primary {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
